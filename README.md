@@ -1,6 +1,23 @@
 ### Hi there I'm Kevin Sorensen 👋 <a href="https://github.com/kevinsorensen523"></a>
 ![Visitor Badge](https://visitor-badge.laobi.icu/badge?page_id=kevinsorensen523.about-me)
 
+Product engineer working mostly with **Laravel and React**. I build the tools that replace a team's daily copy-paste in Excel, then keep improving them based on how people actually use them.
+
+**[Portfolio](https://kevinsorensen523.my.id)** · **[Download CV](https://kevinsorensen523.my.id/Kevin_Sorensen_CV.pdf)** · **[Email](mailto:kevinsorensen523@gmail.com)**
+
+### 🧩 Apps in production
+
+| Project | What it is |
+|---|---|
+| **ReportPro.id** | Commission app for property agencies: agent splits, overrides, PPh tax, payouts and monthly reports |
+| **523Hub** | Internal tool for a multi-store online seller: sales, ads, stock and daily recommendations |
+| **[inf.umn.ac.id](https://inf.umn.ac.id)** | Website and portal for UMN Informatics |
+| **Rekona.id** | Profit checker for marketplace sellers |
+
+These repos are private. Screenshots and details are on the [portfolio](https://kevinsorensen523.my.id). Coursework and side projects are listed on [this page](https://kevinsorensen523.my.id/projects.html).
+
+---
+
 <table align="center" border="0" cellpadding="0" cellspacing="0">
   <tr>
     <td width="42%" valign="top">
