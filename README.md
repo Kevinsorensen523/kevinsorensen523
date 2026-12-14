@@ -3,7 +3,7 @@
 
 Product engineer working mostly with **Laravel and React**. I build the tools that replace a team's daily copy-paste in Excel, then keep improving them based on how people actually use them.
 
-**[Portfolio](https://kevinsorensen523.my.id)** · **[Download CV](https://kevinsorensen523.my.id/Kevin_Sorensen_CV.pdf)** · **[Email](mailto:kevinsorensen523@gmail.com)**
+**[Portfolio](https://kevinsorensen523.my.id)** · **[Email](mailto:kevinsorensen523@gmail.com)**
 
 ### 🧩 Apps in production
 
