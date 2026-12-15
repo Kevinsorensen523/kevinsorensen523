@@ -185,7 +185,7 @@ def k_format(n: int) -> str:
 def render_stats(d: dict) -> str:
     level, percentile = calculate_rank(d)
     t = STATS_THEME
-    rows = [
+    rows = [tuple(r) for r in d["rows"]] if d.get("rows") else [
         ("star", "Total Stars Earned", d["stars"]),
         ("commit", "Total Commits", d["commits_all"]),
         ("commit", "Commits (last year)", d["commits_year"]),
@@ -222,11 +222,11 @@ def render_stats(d: dict) -> str:
 .label {{ font: 600 14px {FONT}; fill: {t["text"]}; }}
 .value {{ font: 700 14px {FONT}; fill: {t["text"]}; }}
 .rank {{ font: 800 24px {FONT}; fill: {t["text"]}; }}
-.row {{ opacity: 0; animation: fade .3s ease-in-out forwards; }}
-.ring {{ stroke: {t["ring"]}; stroke-dasharray: {circumference:.2f}; stroke-dashoffset: {circumference:.2f}; animation: ring 1s forwards ease-in-out; }}
-@keyframes fade {{ to {{ opacity: 1; }} }}
-@keyframes ring {{ to {{ stroke-dashoffset: {offset:.2f}; }} }}
-@media (prefers-reduced-motion: reduce) {{ .row {{ opacity: 1; animation: none; }} .ring {{ animation: none; stroke-dashoffset: {offset:.2f}; }} }}
+.row {{ animation: fade .3s ease-in-out backwards; }}
+.ring {{ stroke: {t["ring"]}; stroke-dasharray: {circumference:.2f}; stroke-dashoffset: {offset:.2f}; animation: ring 1s ease-in-out; }}
+@keyframes fade {{ from {{ opacity: 0; }} }}
+@keyframes ring {{ from {{ stroke-dashoffset: {circumference:.2f}; }} }}
+@media (prefers-reduced-motion: reduce) {{ .row, .ring {{ animation: none; }} }}
 </style>
 <rect x="0.5" y="0.5" rx="4.5" width="{width - 1}" height="{height - 1}" fill="{t["bg"]}"/>
 <text x="25" y="35" class="title">{escape(TITLE)}</text>
@@ -241,6 +241,8 @@ def render_stats(d: dict) -> str:
 
 
 def top_languages(d: dict) -> list[tuple[str, str, float]]:
+    if d.get("languages_pct"):  # precomputed snapshot
+        return [tuple(x) for x in d["languages_pct"]][:LANGS_COUNT]
     scored = []
     for name, info in d["languages"].items():
         if name.lower() in HIDE_LANGS:
@@ -256,7 +258,7 @@ def top_languages(d: dict) -> list[tuple[str, str, float]]:
 def render_langs(d: dict) -> str:
     t = LANG_THEME
     langs = top_languages(d)
-    width = 300
+    width = 350
     bar_w = width - 50
     rows = math.ceil(len(langs) / 2)
     height = 90 + rows * 25
@@ -271,9 +273,9 @@ def render_langs(d: dict) -> str:
     for i, (name, color, pct) in enumerate(langs):
         col, row = i % 2, i // 2
         items.append(
-            f'<g transform="translate({col * 135},{row * 25})" class="row" style="animation-delay:{450 + i * 100}ms">'
+            f'<g transform="translate({col * 160},{row * 25})" class="row" style="animation-delay:{450 + i * 100}ms">'
             f'<circle cx="5" cy="6" r="5" fill="{color}"/>'
-            f'<text x="15" y="10" class="lang">{escape(name)} {pct:.2f}%</text></g>'
+            f'<text x="15" y="10" class="lang">{escape(name)} {pct:.1f}%</text></g>'
         )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="t">
@@ -281,9 +283,9 @@ def render_langs(d: dict) -> str:
 <style>
 .title {{ font: 600 18px {FONT}; fill: {t["title"]}; }}
 .lang {{ font: 400 11px {FONT}; fill: {t["text"]}; }}
-.row {{ opacity: 0; animation: fade .3s ease-in-out forwards; }}
-@keyframes fade {{ to {{ opacity: 1; }} }}
-@media (prefers-reduced-motion: reduce) {{ .row {{ opacity: 1; animation: none; }} }}
+.row {{ animation: fade .3s ease-in-out backwards; }}
+@keyframes fade {{ from {{ opacity: 0; }} }}
+@media (prefers-reduced-motion: reduce) {{ .row {{ animation: none; }} }}
 </style>
 <rect x="0.5" y="0.5" rx="4.5" width="{width - 1}" height="{height - 1}" fill="{t["bg"]}"/>
 <text x="25" y="35" class="title">{escape(LANG_TITLE)}</text>
