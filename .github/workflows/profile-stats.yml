@@ -1,0 +1,51 @@
+name: profile-stats
+
+on:
+  schedule:
+    - cron: "17 22 * * *" # 05:17 WIB daily
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths: [".github/scripts/stats_card.py", ".github/workflows/profile-stats.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: true
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate cards
+        env:
+          STATS_PAT: ${{ secrets.STATS_PAT }}
+          # Optional tuning (Settings > Secrets and variables > Actions > Variables)
+          LANGS_COUNT: ${{ vars.LANGS_COUNT || '10' }}
+          SIZE_WEIGHT: ${{ vars.SIZE_WEIGHT || '1' }}
+          COUNT_WEIGHT: ${{ vars.COUNT_WEIGHT || '0' }}
+          HIDE_LANGS: ${{ vars.HIDE_LANGS }}
+          EXCLUDE_REPOS: ${{ vars.EXCLUDE_REPOS }}
+          EXTRA_AFFILIATIONS: ${{ vars.EXTRA_AFFILIATIONS }}
+        run: python .github/scripts/stats_card.py --out assets --update-readme
+
+      - name: Commit changes
+        run: |
+          git add -A assets README.md
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update profile stats cards"
+          git push
